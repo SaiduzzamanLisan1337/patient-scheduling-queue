@@ -1,0 +1,25 @@
+# Compiled class files
+out/
+bin/
+*.class
+*.jar
+
+# Data files (generated at runtime)
+data/*.csv
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,44 @@
+package util;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.Base64;
+
+/**
+ * Salted password hashing utility (SHA-256 + salt).
+ * Demonstrates security best practice without external libraries.
+ */
+public final class PasswordUtil {
+
+    private static final SecureRandom RANDOM = new SecureRandom();
+
+    private PasswordUtil() {
+    }
+
+    public static String generateSalt() {
+        byte[] salt = new byte[16];
+        RANDOM.nextBytes(salt);
+        return Base64.getEncoder().encodeToString(salt);
+    }
+
+    public static String hashPassword(String password, String salt) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            String salted = salt + password;
+            byte[] hash = md.digest(salted.getBytes(StandardCharsets.UTF_8));
+            return Base64.getEncoder().encodeToString(hash);
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("SHA-256 not available", e);
+        }
+    }
+
+    public static boolean verify(String password, String salt, String expectedHash) {
+        if (password == null || salt == null || expectedHash == null) {
+            return false;
+        }
+        String actual = hashPassword(password, salt);
+        return actual.equals(expectedHash);
+    }
+}
