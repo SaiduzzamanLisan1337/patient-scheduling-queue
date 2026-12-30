@@ -2,10 +2,6 @@
 
 Console-based Java application for a small clinic. Patients book 30-minute appointments with doctors; staff manage schedules, check-in, and live queues.
 
-**Student:** Hassan Mocksidul  
-**Student ID:** M25W7520  
-**Course final project**
-
 ---
 
 ## Features
